@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ENTRACTE ESTATE · визуальная упаковка недвижимости</title>
+<title>Кейсы и визуализация недвижимости · ENTRACTE ESTATE</title>
 <meta name="description" content="Кинематографичные видео, интерьерные концепции и интерактивные цифровые пространства для недвижимости. От первого кадра до полноценной цифровой презентации объекта">
 <meta name="theme-color" content="#123E94">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ENTRACTE ESTATE">
 <meta property="og:description" content="Показывайте больше, чем просто фотографии. Кинематографичные видео, интерьерные концепции и цифровые пространства для недвижимости">
 <meta property="og:image" content="og.jpg">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Oswald:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="portfolio.css?v=3">
+<link rel="preload" as="image" href="assets/cases/cabin.jpg">
+<script src="cases.js?v=3" defer></script>
+<script src="assets/player/hls.light.min.js" defer></script>
+<script src="portfolio.js?v=3" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -31,14 +33,70 @@
 
 <header class="top">
   <a class="brand" href="#top" aria-label="ENTRACTE ESTATE"><svg class="mk " viewBox="0 0 554 451" aria-hidden="true"><use href="#mark"/></svg><span>ENTRACTE<b>ESTATE</b></span></a>
-  <nav class="nav"><a href="#directions">Направления</a><a href="#partner">Партнёрство</a><a href="#demo">Первый шаг</a></nav>
-  <a class="top-cta" href="https://t.me/entracte3" target="_blank" rel="noopener">Telegram</a>
+  <nav class="nav" aria-label="Меню"><a class="case-link" href="#cases">Кейсы</a><a href="#directions">Направления</a><a href="#partner">Партнёрство</a><a href="#demo">Первый шаг</a></nav>
+  <a class="top-cta" href="https://t.me/entracte3" target="_blank" rel="noopener">Обсудить проект <span aria-hidden="true">↗</span></a>
 </header>
 
 <main id="top">
+<svg class="pf-icons" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="pf-play" viewBox="0 0 24 24"><path d="M6 3.8Q6 2.4 7.3 3.1L21 11.2Q22.3 12 21 12.8L7.3 20.9Q6 21.6 6 20.2Z" fill="currentColor"/></symbol>
+    <symbol id="pf-forward" viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="pf-close" viewBox="0 0 24 24"><path d="M4 4L20 20M4 20L20 4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+<section class="showcase" aria-label="Избранные кейсы" aria-roledescription="Карусель">
+  <div class="pf-view" data-art="cabin" aria-hidden="true"><img src="assets/cases/cabin.jpg" alt="" fetchpriority="high"></div>
+  <div class="pf-in">
+    <div class="pf-text" aria-live="polite" aria-atomic="true">
+      <p class="pf-index"><span>Кейсы</span><span class="pf-divider"></span><span id="position"></span></p>
+      <h1 id="featureTitle">Интерактивная модель дома</h1>
+      <p id="featureTask"></p>
+    </div>
+    <div class="pf-actions">
+      <button class="pf-open"><svg aria-hidden="true"><use href="#pf-play"/></svg>Смотреть кейс<span id="featureDuration"></span></button>
+      <a class="pf-catalog" href="#cases">Все работы <svg aria-hidden="true"><use href="#pf-forward"/></svg></a>
+    </div>
+    <div class="pf-switch">
+      <button class="pf-round prev" aria-label="Предыдущий кейс"><svg aria-hidden="true"><use href="#pf-forward"/></svg></button>
+      <button class="pf-round next" aria-label="Следующий кейс"><svg aria-hidden="true"><use href="#pf-forward"/></svg></button>
+    </div>
+  </div>
+</section>
+<section class="catalog" id="cases" aria-labelledby="catalogTitle">
+  <div class="pf-in">
+    <div class="pf-head">
+      <h2 id="catalogTitle">Каталог работ<sup id="total"></sup></h2>
+      <div class="pf-filters" role="group" aria-label="Формат работы"></div>
+    </div>
+    <div class="pf-grid" aria-live="polite"></div>
+  </div>
+</section>
+<dialog class="pf-case" aria-labelledby="caseTitle">
+  <div class="pf-body">
+    <button class="pf-round pf-dismiss" aria-label="Закрыть кейс" autofocus><svg aria-hidden="true"><use href="#pf-close"/></svg></button>
+    <div class="pf-screen"><video playsinline controls preload="none" aria-label="Видео проекта"></video></div>
+    <div class="pf-info">
+      <div class="pf-info-inner">
+        <p class="pf-kind"></p>
+        <h2 id="caseTitle"></h2>
+        <div class="pf-episodes" role="group" aria-label="Выпуски"></div>
+        <div class="pf-brief"><h3>Задача заказчика</h3><p id="task"></p></div>
+        <div class="pf-brief"><h3>Что сделали</h3><p id="solution"></p></div>
+        <a class="pf-talk" href="https://t.me/entracte3" target="_blank" rel="noopener">Обсудить проект <svg aria-hidden="true"><use href="#pf-forward"/></svg></a>
+      </div>
+      <div class="pf-navigation">
+        <div class="pf-pair">
+          <button class="pf-round prev" aria-label="Предыдущий кейс"><svg aria-hidden="true"><use href="#pf-forward"/></svg></button>
+          <button class="pf-round next" aria-label="Следующий кейс"><svg aria-hidden="true"><use href="#pf-forward"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <!-- 01 -->
-<section class="s hero blue" data-scene>
+<section id="studio" class="s hero blue" data-scene>
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-art"><svg class="hero-city" viewBox="-224 -391 500.1 614" aria-hidden="true">
 <defs><pattern id="g1" width="24.2" height="14" patternUnits="userSpaceOnUse"><path d="M0 7L12.1 0L24.2 7L12.1 14Z" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width=".6"/></pattern></defs>
@@ -50,7 +108,7 @@
   <div class="wrap hero-in">
     <svg class="mk hero-mk" viewBox="0 0 554 451" aria-hidden="true"><use href="#mark"/></svg>
     <p class="eyebrow"><span>01</span>ENTRACTE ESTATE</p>
-    <h1 class="h-xl">ПОКАЗЫВАЙТЕ<br>БОЛЬШЕ, ЧЕМ<br>ПРОСТО<br><em>ФОТОГРАФИИ</em></h1>
+    <h2 class="h-xl">ПОКАЗЫВАЙТЕ<br>БОЛЬШЕ, ЧЕМ<br>ПРОСТО<br><em>ФОТОГРАФИИ</em></h2>
     <p class="lead">Создаём кинематографичные видео, интерьерные концепции и интерактивные цифровые пространства для недвижимости</p>
     <p class="sub">От первого кадра до полноценной цифровой презентации объекта</p>
     <div class="hero-cta"><a class="btn light" href="https://t.me/entracte3" target="_blank" rel="noopener"><span>Обсудить проект</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M13 6L19 12L13 18"/></svg></a><p class="note"><span class="note-n">20–30</span>Бесплатный демонстрационный видеоролик 20–30 секунд для вашего объекта</p></div>
@@ -283,7 +341,7 @@
 <footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-brand"><svg class="mk " viewBox="0 0 554 451" aria-hidden="true"><use href="#mark"/></svg><p><b>ENTRACTE ESTATE</b><span>AI Real Estate Visualization &amp; Digital Experiences</span></p></div>
-    <ul class="foot-dirs"><li><a href="#d1">Cinematic Visualization</a></li><li><a href="#d2">AI Interior Design &amp; Staging</a></li><li><a href="#d3">Exclusive Digital Experiences</a></li></ul>
+    <ul class="foot-dirs"><li><a href="#cases">Кейсы</a></li><li><a href="#d1">Cinematic Visualization</a></li><li><a href="#d2">AI Interior Design &amp; Staging</a></li><li><a href="#d3">Exclusive Digital Experiences</a></li></ul>
     <p class="foot-line">Недвижимость без ограничений визуального восприятия</p>
   </div>
 </footer>
